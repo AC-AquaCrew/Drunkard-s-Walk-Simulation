@@ -1,5 +1,6 @@
 import sys;
-import random;
+# import random;
+import secrets;
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QPushButton, QLabel, QLineEdit,
     QSpinBox, QVBoxLayout, QHBoxLayout, QGridLayout
@@ -18,7 +19,8 @@ class randomWalkWindow(QMainWindow):
         self.prevPos = QPoint(0, 0);
         self.totalStepsGoal = 0;
         self.stepsDone = 0;
-        self.rng = random.Random();
+        # self.rng = random.Random();
+        self.rng = secrets;
         self.drunkardColor = '#FF60AF';
         self.pathColor = '#6C6C6C';
 
@@ -107,7 +109,8 @@ class randomWalkWindow(QMainWindow):
         self.prevPos = QPoint(self.currentPos);
         self.stepsDone += 1;
 
-        direction = self.rng.randint(0, 3);
+        # direction = self.rng.randint(0, 3);
+        direction = self.rng.randbelow(4);
         if (direction == 0):
             self.currentPos.setY(self.currentPos.y() - 5);
             self.stepCounts[0] += 1;
